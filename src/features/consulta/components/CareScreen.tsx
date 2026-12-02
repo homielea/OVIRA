@@ -1,10 +1,11 @@
 import React from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toggleQuestion } from '../activity';
-import { CARE_CARDS, MAX_QUESTIONS, questionText } from '../content';
+import { CARE_CARDS, MAX_QUESTIONS } from '../content';
 import { useConsulta } from '../store';
 import { ActionLink, DraftBadge, ScreenTitle } from './ui';
 import { path } from '../flag';
+import { questionText } from '../questions';
 
 export const CareScreen = () => {
   const { data, update } = useConsulta();
