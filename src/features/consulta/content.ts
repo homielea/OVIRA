@@ -12,6 +12,10 @@ export const SOURCES = {
     url: 'https://www.sciencedirect.com/science/article/pii/S0165032724006438',
   },
   sanidad024: { label: 'Ministerio de Sanidad · Línea 024', url: 'https://www.sanidad.gob.es/linea024/home.htm' },
+  nhsSymptoms: { label: 'NHS · Síntomas de la menopausia y la perimenopausia', url: 'https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/' },
+  ese2025: { label: 'Guía clínica de la European Society of Endocrinology, 2025', url: 'https://doi.org/10.1093/ejendo/lvaf206' },
+  aeemVasomotor: { label: 'AEEM · Bitácora de síntomas vasomotores', url: 'https://aeem.es/wp-content/uploads/2025/01/Bitacora-Sintomas-vasomotoras_6as-1.pdf' },
+  msflash: { label: 'McCurry et al. · Ensayo MsFLASH de TCC para el insomnio', url: 'https://pubmed.ncbi.nlm.nih.gov/27213646/' },
 } satisfies Record<string, Source>;
 
 export const SCALE_QUESTIONS: Record<ScaleFieldId, { label: string; hint?: string; options: Record<'none' | 'mild' | 'moderate' | 'severe', string> }> = {
@@ -95,8 +99,6 @@ export const QUESTIONS: Question[] = [
   { id: 'q.sleep', text: '¿Qué opciones hay para mejorar mi sueño?' },
   { id: 'q.bleeding', text: '¿Hace falta revisar los cambios en mi sangrado?' },
 ];
-
-export const questionText = (id: string) => QUESTIONS.find((question) => question.id === id)?.text ?? id;
 
 export const MAX_QUESTIONS = 3;
 
