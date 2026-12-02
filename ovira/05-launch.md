@@ -1,0 +1,7 @@
+# Launch Ovira discovery
+
+Use Claude Code as primary builder, subject to confirmed repository access. Use Codex for independent QA on the delivered commit. If Claude Code cannot access the target, Codex can build and a separate reviewer should verify that work.
+
+Copy and paste:
+
+> Act as Ovira’s implementation lead. Open the Ovira repository and unpack this ZIP. Read ovira/01-sprint-spec.md, 02-data-and-flows.md, 03-readiness.md and 04-qa.md, plus the source PRD in ovira/source/. Start with read-only discovery. Report the repository and active integration branch, base commit, existing home entry point, feature flag and storage/sync/telemetry paths, baseline test commands, and any blocking decisions using their IDs. If access or branch authority is unclear, stop repository changes and submit one consolidated decision brief. After Lea approves the sprint and confirms the target and required decisions, build the Spanish-first P0 slice in an isolated branch using synthetic fixtures. Reuse the Ovira shell. Choose reversible implementation details yourself and batch nonurgent questions for the next review window. Gate the feature off by default and use internal placeholders for unapproved clinical copy. Return a reviewable diff, authorized private staging or local demo, test results by acceptance ID, screenshots, known gaps and rollback steps. Pause for scope, data handling, clinical wording, or release decisions. Keep pilot and public access closed pending separate approval.
