@@ -190,40 +190,6 @@ describe('Prepara tu próxima consulta', () => {
   });
 });
 
-describe('evidence library', () => {
-  it('filters by topic and adds a library question to the brief within the cap', async () => {
-    const { storage, user } = renderAt('/consulta/biblioteca');
-    await user.click(screen.getByRole('button', { name: 'Zona vaginal y urinaria' }));
-    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Zona vaginal y urinaria']);
-
-    await user.click(screen.getByRole('checkbox', { name: /He notado cambios al orinar/ }));
-    expect(storage.read().brief.questionIds).toEqual(['lib.q.urinary']);
-
-    await user.click(screen.getByRole('button', { name: 'Todos' }));
-    await user.click(screen.getByRole('checkbox', { name: /Me cuesta conciliar el sueño/ }));
-    await user.click(screen.getByRole('checkbox', { name: /Tengo sequedad vaginal/ }));
-    expect(screen.getByRole('checkbox', { name: /Me duelen las articulaciones/ }).hasAttribute('disabled')).toBe(true);
-  });
-
-  it('shows a library question in the brief where it can be removed', async () => {
-    const storage = memoryStorage();
-    storage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        careCountry: 'ES',
-        activity: { step: 'concern' },
-        brief: { questionIds: ['lib.q.achy-joints'], hidden: [] },
-        entries: [{ id: 'a', dateKey: '2026-12-01', mood: 'none', createdAt: 't', updatedAt: 't' }],
-      }),
-    );
-    const { user } = renderAt('/consulta/resumen', storage);
-    expect(screen.getByTestId('brief-preview').textContent).toContain('1. Me duelen las articulaciones. ¿Qué opciones hay para mí?');
-    await user.click(screen.getByRole('checkbox', { name: 'Me duelen las articulaciones. ¿Qué opciones hay para mí?' }));
-    expect(storage.read().brief.questionIds).toEqual([]);
-  });
-});
-
 describe('help', () => {
   it('shows the emergency call immediately after an explicit danger selection', async () => {
     const { user } = renderAt('/consulta/ayuda');

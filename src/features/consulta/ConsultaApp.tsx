@@ -7,7 +7,6 @@ import { CheckInScreen } from './components/CheckInScreen';
 import { DataScreen } from './components/DataScreen';
 import { HelpScreen } from './components/HelpScreen';
 import { HomeScreen } from './components/HomeScreen';
-import { LibraryScreen } from './components/LibraryScreen';
 import { TimelineScreen } from './components/TimelineScreen';
 import { Layout } from './components/ui';
 import { ConsultaProvider } from './store';
@@ -27,7 +26,6 @@ export const ConsultaRoutes = () => (
       <Route path="prepara" element={<ActivityScreen />} />
       <Route path="resumen" element={<BriefScreen />} />
       <Route path="opciones" element={<CareScreen />} />
-      <Route path="biblioteca" element={<LibraryScreen />} />
       <Route path="ayuda" element={<HelpScreen />} />
       <Route path="datos" element={<DataScreen />} />
       <Route path="*" element={<Navigate to="." replace />} />

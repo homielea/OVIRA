@@ -105,7 +105,7 @@ test('the help link is reachable by keyboard on load and after navigation', asyn
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Busca ayuda ahora');
 });
 
-const SCREENS = ['', 'registro', 'cronologia', 'prepara', 'resumen', 'opciones', 'biblioteca', 'ayuda', 'datos'];
+const SCREENS = ['', 'registro', 'cronologia', 'prepara', 'resumen', 'opciones', 'ayuda', 'datos'];
 
 test('@layout screens fit small viewports and pass automated accessibility checks', async ({ page }) => {
   await page.goto('/consulta/datos');

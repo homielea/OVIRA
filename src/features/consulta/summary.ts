@@ -1,7 +1,6 @@
-import { BLEEDING_OPTIONS, CONCERNS, EXAMPLES, HISTORY_OPTIONS, TREATMENT_KINDS } from './content';
+import { BLEEDING_OPTIONS, CONCERNS, EXAMPLES, HISTORY_OPTIONS, TREATMENT_KINDS, questionText } from './content';
 import { formatDateKey, windowDateKeys } from './dates';
 import type { BleedingState, BriefSectionId, CheckInEntry, ConsultaData, Level, ScaleFieldId } from './types';
-import { questionText } from './questions';
 
 const LEVELS: Level[] = ['none', 'mild', 'moderate', 'severe'];
 const isLevel = (value: string | undefined): value is Level => LEVELS.includes(value as Level);

@@ -24,7 +24,6 @@ export const HomeScreen = () => {
         <ActionLink to={path('resumen')}>Ver mi resumen para la consulta</ActionLink>
         <ActionLink to={path('cronologia')}>Mis últimos 14 días</ActionLink>
         <ActionLink to={path('opciones')}>Ánimo y opciones de cuidado</ActionLink>
-        <ActionLink to={path('biblioteca')}>Biblioteca de cambios</ActionLink>
       </nav>
     </>
   );

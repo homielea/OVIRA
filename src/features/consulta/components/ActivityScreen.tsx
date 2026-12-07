@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { addActivityToBrief, choose, completedSteps, emptyActivity, goToStep, nextStep, previousStep } from '../activity';
-import { CONCERNS, EXAMPLES, MAX_QUESTIONS, QUESTIONS } from '../content';
+import { CONCERNS, EXAMPLES, MAX_QUESTIONS, QUESTIONS, questionText } from '../content';
 import { useConsulta } from '../store';
 import type { ActivityState, ActivityStep } from '../types';
 import { ActionLink, ChoiceGroup, Confirm, ScreenTitle } from './ui';
 import { path } from '../flag';
-import { questionText } from '../questions';
 
 const STEP_TITLES: Record<Exclude<ActivityStep, 'preview'>, string> = {
   concern: 'Elige qué quieres comentar',

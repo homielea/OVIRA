@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { removeFocus, toggleHidden, toggleQuestion } from '../activity';
 import { MAX_QUESTIONS, QUESTIONS } from '../content';
-import { ALL_QUESTIONS } from '../questions';
 import { useConsulta } from '../store';
 import { briefToText, buildBrief } from '../summary';
 import { ActionLink, Confirm, ScreenTitle } from './ui';
@@ -57,7 +56,7 @@ export const BriefScreen = () => {
         </h2>
         {selected.length >= MAX_QUESTIONS && <p className="text-sm text-[#5b4a66]">Has elegido {MAX_QUESTIONS} preguntas. Quita una para elegir otra.</p>}
         <ul className="space-y-2">
-          {[...QUESTIONS, ...ALL_QUESTIONS.filter((question) => selected.includes(question.id) && !QUESTIONS.includes(question))].map((question) => {
+          {QUESTIONS.map((question) => {
             const checked = selected.includes(question.id);
             return (
               <li key={question.id}>
