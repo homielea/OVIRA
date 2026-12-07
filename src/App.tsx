@@ -11,6 +11,8 @@ import PersonaReveal from './components/PersonaReveal';
 import Dashboard from './components/Dashboard';
 import DailyCheckIn from './components/DailyCheckIn';
 import InnerWeatherMVP from './components/InnerWeatherMVP';
+import ConsultaApp from './features/consulta/ConsultaApp';
+import { CONSULTA_PATH, isConsultaEnabled } from './features/consulta/flag';
 import ContentLibrary from './components/ContentLibrary';
 import SelfWorthToolkit from './components/SelfWorthToolkit';
 import WellnessInsights from './components/WellnessInsights';
@@ -120,6 +122,7 @@ const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<AppContent />} />
               <Route path="/mvp" element={<InnerWeatherMVP />} />
+              {isConsultaEnabled() && <Route path={`${CONSULTA_PATH}/*`} element={<ConsultaApp />} />}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Toaster />
