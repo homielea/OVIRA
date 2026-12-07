@@ -5,7 +5,7 @@
 | OV-D01 | 2 Dec 2026 | Integration base `main@7352de8`. Work on `claude/quirky-tesla-dn66g0` and open a draft PR into `main`. Treat `/mvp` (Inner Weather) as the Ovira home. The historical `ovira-mvp.zip` is not in the repo and remains reference only. |
 | OV-D02 | 2 Dec 2026 | Approved P0 scope OV-01 to OV-05 for internal adults with synthetic data. Additional picker groups (cognition, skin/hair, joints) move to P1. Complementary care, PHQ-9 and reminders are out of scope. |
 | OV-D03 | 2 Dec 2026 | Approved for the prototype and may change after testing. See below. |
-| OV-D04 | Open | Reviewers for es-ES localisation, menopause care, mental health and crisis content, privacy, and content maintenance. |
+| OV-D04 | Partly decided (2026-12-07, Lea) | **es-ES localisation:** four native es-ES speakers with lived experience of perimenopause or menopause. **Mental health and crisis content:** one of them, a psychologist and social worker. **Privacy** and **content maintenance:** Lea. **Menopause care (clinical): still open**, because none of the reviewers is a clinician (doctor, gynaecologist, nurse or midwife). Names are kept in Lea's private records, not in this public repository. |
 
 ## OV-D03 data behaviour
 
