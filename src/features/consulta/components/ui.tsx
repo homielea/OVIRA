@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { path } from '../flag';
+import { Wordmark } from '../../home/Brand';
 
 export const ScreenTitle = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -24,7 +25,7 @@ export const ScreenTitle = ({ children }: { children: ReactNode }) => {
     if (key !== 'default') ref.current?.focus();
   }, [key]);
   return (
-    <h1 ref={ref} tabIndex={-1} className="text-2xl font-semibold text-[#35263f] outline-none sm:text-3xl">
+    <h1 ref={ref} tabIndex={-1} className="font-display text-3xl font-extrabold leading-tight tracking-tight text-ovira-ink outline-none sm:text-4xl">
       {children}
     </h1>
   );
@@ -41,21 +42,23 @@ export const HelpLink = () => (
 );
 
 export const Layout = ({ children }: { children: ReactNode }) => (
-  <div lang="es" className="min-h-screen bg-[#fff8f2] text-[#30243c]">
-    <header className="border-b border-[#eedff2] bg-white/80 print:hidden">
+  <div lang="es" className="min-h-screen bg-ovira-cream font-display text-ovira-ink">
+    <header className="border-b border-ovira-line print:hidden">
       <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to={path()} className="rounded text-lg font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35263f]">
-          ovira <span className="text-[#c2493f]">✳</span> <span className="font-normal">consulta</span>
-        </Link>
+        <Wordmark to={path()} suffix="consulta" />
         <HelpLink />
       </div>
-      <p className="bg-[#eedff2] px-4 py-1 text-center text-xs">Prototipo interno · datos sintéticos · textos clínicos en borrador sin revisar</p>
+      <p className="bg-ovira-lilac px-4 py-1 text-center text-xs">Prototipo interno · datos sintéticos · textos clínicos en borrador sin revisar</p>
     </header>
     <main className="mx-auto max-w-2xl space-y-6 px-4 py-6">{children}</main>
     <footer className="mx-auto max-w-2xl px-4 pb-8 text-xs text-[#5b4a66] print:hidden">
       Tus datos se guardan solo en este navegador. Ovira no diagnostica ni recomienda tratamientos.{' '}
       <Link to={path('datos')} className="underline">
         Tus datos y privacidad
+      </Link>{' '}
+      ·{' '}
+      <Link to="/mvp" className="underline">
+        Volver a Ovira
       </Link>
     </footer>
   </div>
@@ -134,8 +137,8 @@ export const DraftBadge = () => (
 export const ActionLink = ({ to, children, primary = false }: { to: string; children: ReactNode; primary?: boolean }) => (
   <Link
     to={to}
-    className={`flex min-h-12 items-center justify-center rounded-2xl px-4 py-3 text-center font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-[#35263f] ${
-      primary ? 'bg-[#35263f] text-white' : 'border border-[#d9c6e0] bg-white text-[#35263f]'
+    className={`flex min-h-12 items-center justify-center rounded-full px-4 py-3 text-center font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-[#35263f] ${
+      primary ? 'bg-ovira-ink text-white' : 'border border-ovira-line bg-white text-ovira-ink'
     }`}
   >
     {children}

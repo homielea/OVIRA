@@ -18,7 +18,19 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				display: ['"Outfit Variable"', 'system-ui', 'sans-serif']
+			},
 			colors: {
+				ovira: {
+					cream: '#f8f3ee',
+					ink: '#2a2135',
+					muted: '#5f5469',
+					coral: '#d8695b',
+					'coral-deep': '#a8443a',
+					lilac: '#eee4fa',
+					line: '#e6dcd3'
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
